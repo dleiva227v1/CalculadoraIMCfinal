@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de IMC</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- From Uiverse.io by rikku94-lab -->
+  <div class="jp-matrix" id="matriz" aria-hidden="true"></div>
+
+  <main class="tarjeta">
+    <h1>Calculadora de IMC</h1>
+    <p class="sub">Índice de Masa Corporal</p>
+
+    <label for="peso">Peso (kg)</label>
+    <input type="number" id="peso" placeholder="Ej: 70" min="1" step="0.1">
+
+    <label for="altura">Altura (m)</label>
+    <input type="number" id="altura" placeholder="Ej: 1.65" min="0.5" max="2.5" step="0.01">
+
+    <div class="botones">
+      <button id="calcular">Calcular</button>
+      <button id="limpiar" class="secundario">Limpiar</button>
+    </div>
+
+    <p id="error" class="error"></p>
+
+    <section id="resultado" class="resultado oculto">
+      <p class="etiqueta">Tu IMC es</p>
+      <p id="valor" class="valor"></p>
+      <p id="categoria" class="categoria"></p>
+      <p id="detalle" class="detalle"></p>
+    </section>
+
+    <table class="escala">
+      <tr><th>IMC</th><th>Interpretación</th></tr>
+      <tr data-fila="0"><td>Menor a 25</td><td>No obeso</td></tr>
+      <tr data-fila="1"><td>25.0 a 29.9</td><td>No obeso (sobrepeso)</td></tr>
+      <tr data-fila="2"><td>30.0 a 34.9</td><td>Obeso grado 1</td></tr>
+      <tr data-fila="3"><td>35.0 a 39.9</td><td>Obeso grado 2</td></tr>
+      <tr data-fila="4"><td>Igual o mayor a 40</td><td>Obeso grado 3</td></tr>
+    </table>
+  </main>
+  <!-- From Uiverse.io by codingzemigle - https://uiverse.io/codingzemigle/happy-cat-22
+       MIT License, Copyright (c) codingzemigle (Coding Zemigle) -->
+  <div id="cargando" class="cargando oculto" role="status" aria-live="polite">
+    <div class="imc-loader">
+      <div class="imc-pill">
+        <div class="imc-medicine">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="imc-side"></div>
+        <div class="imc-side"></div>
+      </div>
+    </div>
+    <p class="mensaje-carga">Calculando tu IMC, por favor espera...</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
